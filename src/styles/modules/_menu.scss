@@ -1,0 +1,113 @@
+@use '../abstracts' as *;
+
+// Меню на весь екран. Без JS: відкрите, коли адреса закінчується на #menu
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow-y: auto;
+  color: color('text');
+  background-color: color('surface');
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity $transition,
+    visibility $transition;
+
+  &:target {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+
+    @include mq('md') {
+      height: 96px;
+    }
+  }
+
+  &__close {
+    display: block;
+  }
+
+  &__body {
+    padding-top: 32px;
+    padding-bottom: 48px;
+
+    @include mq('md') {
+      padding-top: 56px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  // flex прибирає зайву висоту рядка навколо посилання
+  &__item {
+    display: flex;
+  }
+
+  // пункт меню: лінія знизу з'являється при наведенні
+  &__link {
+    position: relative;
+    text-decoration: none;
+
+    @include text(22px, 1, 700);
+
+    &::after {
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 0;
+      width: 100%;
+      height: 1px;
+      content: '';
+      background-color: currentcolor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform $transition;
+    }
+
+    &:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  &__phone,
+  &__cta {
+    text-decoration: none;
+    text-transform: uppercase;
+
+    @include text(16px, 1.4, 700, 2px);
+  }
+
+  // «call to order» завжди підкреслене
+  &__cta {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 0;
+      width: calc(100% - 2px);
+      height: 1px;
+      content: '';
+      background-color: currentcolor;
+    }
+  }
+}
