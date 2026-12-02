@@ -1,6 +1,6 @@
 header.header
   .header__inner.l-container
-    a.logo.header__logo(href='./', aria-label='Bang & Olufsen — home')
+    a.logo.header__logo(href='landing.html', aria-label='Bang & Olufsen — home')
       img.logo__image(src='/src/assets/icons/logo.svg', alt='', width='228', height='24')
     .header__actions
       //- номер з'являється при наведенні (стан з макета Header Hovers)
@@ -14,7 +14,7 @@ header.header
   //- меню без JS: відкривається через #menu (:target), закривається переходом на інший якір
   nav#menu.menu(aria-label='Main menu')
     .menu__header.l-container
-      a.logo(href='./', aria-label='Bang & Olufsen — home')
+      a.logo(href='landing.html', aria-label='Bang & Olufsen — home')
         img.logo__image(src='/src/assets/icons/logo.svg', alt='', width='228', height='24')
       a.menu__close(href='#close', aria-label='Close menu')
         +icon('close')
