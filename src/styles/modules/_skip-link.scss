@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+// «Skip to content»: видно лише при фокусі з клавіатури (Tab)
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 12px 16px;
+  color: color('white');
+  background-color: color('text');
+  border-radius: $radius-m;
+  transform: translateY(-200%);
+
+  @include text(14px, 1.4, 700);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
