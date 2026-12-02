@@ -1,0 +1,83 @@
+extends ../layouts/report
+
+block title
+  title Завдання 2. Архітектура стилів BEM + SMACSS — лаба №10
+
+block meta
+  meta(
+    name='description',
+    content='Завдання 2 лаби №10: архітектура стилів за методологією BEM + SMACSS.'
+  )
+
+block data
+  include ../data/tasks
+  -
+    const current = 2;
+    const folders = [
+      { dir: 'abstracts/', what: 'змінні, функції, міксини (CSS не генерують)', example: '$colors, rem(), mq()' },
+      { dir: 'base/', what: 'стилі тегів без класів', example: 'reset, body, :focus-visible' },
+      { dir: 'layout/', what: 'каркас сторінки, префікс l-', example: '.l-container, .l-grid' },
+      { dir: 'modules/', what: 'БЕМ-блоки, один блок = один файл', example: '.product-card__title' },
+      { dir: 'state/', what: 'глобальні стани, префікс is-', example: '.is-hidden, .is-visually-hidden' },
+    ];
+
+block heading
+  p.report__eyebrow Завдання 2
+  h1.report__title Архітектура стилів: BEM + SMACSS
+  p.report__lead
+    | Класи названі за БЕМ (block__element--modifier), файли розкладені за категоріями SMACSS.
+
+block content
+  section.report__section
+    h2.report__subtitle Папки src/styles/
+    table.report__table
+      thead
+        tr
+          th.report__cell.report__cell--head Папка
+          th.report__cell.report__cell--head Що там
+          th.report__cell.report__cell--head Приклад
+      tbody
+        each folder in folders
+          tr
+            td.report__cell
+              code.report__inline= folder.dir
+            td.report__cell= folder.what
+            td.report__cell
+              code.report__inline= folder.example
+
+  section.report__section
+    h2.report__subtitle Порядок підключення
+    p.report__text
+      | Єдиний вхід — main.scss. Порядок base → layout → modules → state: кожен наступний шар
+      | може перекрити попередній.
+    pre.report__code
+      include ../styles/main.scss
+
+  section.report__section
+    h2.report__subtitle Правила
+    ul.report__list
+      li.report__list-item Без id-селекторів і без тегів усередині блоків, лише класи.
+      li.report__list-item Вкладеність не більше 3 рівнів, без !important.
+      li.report__list-item
+        | Блок не задає собі зовнішніх відступів. Місце в сітці та відступ дає батько через мікс:
+        code.report__inline class="button categories__button"
+        | .
+      li.report__list-item Стани модуля (hover, :target у меню) описані в самому модулі, глобальні — у state/.
+      li.report__list-item Медіазапити лише через міксин mq(), mobile first.
+
+  section.report__section
+    h2.report__subtitle Приклад модуля: кнопка
+    p.report__text
+      code.report__inline src/styles/modules/_button.scss
+    pre.report__code
+      include ../styles/modules/_button.scss
+
+  section.report__section
+    h2.report__subtitle Stylelint перевіряє ці правила
+    p.report__text
+      code.report__inline .stylelintrc.json
+      |
+      | — команда
+      code.report__inline npm run lint
+    pre.report__code
+      include ../../.stylelintrc.json

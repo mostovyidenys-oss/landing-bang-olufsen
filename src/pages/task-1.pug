@@ -1,0 +1,98 @@
+extends ../layouts/report
+
+block title
+  title Завдання 1. Аналіз макета та ресурси — лаба №10
+
+block meta
+  meta(
+    name='description',
+    content='Завдання 1 лаби №10: дизайн-токени, БЕМ-блоки, картинки, іконки та шрифти з макета Figma.'
+  )
+
+block data
+  include ../data/tasks
+  -
+    const current = 1;
+    const colors = [
+      { name: 'text', hex: '#1b2129', use: 'основний текст, кнопка hover' },
+      { name: 'text-strong', hex: '#191919', use: 'значення контактів' },
+      { name: 'muted', hex: '#9393a3', use: 'підписи контактів' },
+      { name: 'placeholder', hex: '#7e7e83', use: 'плейсхолдери полів' },
+      { name: 'accent', hex: '#f98921', use: 'кнопка, фокус поля' },
+      { name: 'pressed', hex: '#010810', use: 'кнопка pressed' },
+      { name: 'surface', hex: '#f9f9f9', use: 'фон полів, карток, меню' },
+      { name: 'cream', hex: '#fcfaef', use: 'фон блоку Timeless' },
+      { name: 'border', hex: '#dbdbdb', use: 'рамка поля hover' },
+    ];
+
+block heading
+  p.report__eyebrow Завдання 1
+  h1.report__title Аналіз макета та ресурси
+  p.report__lead
+    | Розібрати макет Figma (сторінка v2 B&O), винести дизайн-токени, розбити сторінку на БЕМ-блоки
+    | та вивантажити логотип, іконки, фото й шрифти.
+
+block content
+  section.report__section
+    h2.report__subtitle Кольори
+    ul.report__swatches
+      each color in colors
+        li.report__swatch
+          span.report__swatch-color(style=`background-color: ${color.hex}`)
+          span.report__swatch-name #{ color.name } · #{ color.hex }
+          span.report__swatch-use= color.use
+
+  section.report__section
+    h2.report__subtitle Шрифти
+    p.report__font-sample.report__font-sample--bold Manrope Bold — заголовки (56 / 48 / 40 / 32px)
+    p.report__font-sample Manrope Regular — основний текст 16px / 22px, дрібний 14px
+    p.report__font-sample.report__font-sample--accent INTER BOLD — номер телефону в шапці (12px)
+    p.report__text
+      | Шрифти підключено з Google Fonts лише в потрібних накресленнях, з
+      code.report__inline font-display: swap
+      |
+      | і preconnect (файл
+      code.report__inline src/includes/fonts.pug
+      | ).
+
+  section.report__section
+    h2.report__subtitle Логотип та іконки
+    p.report__text Вивантажені з фрейму «Icons & Logo» у SVG. Іконки зібрано в SVG-спрайт, колір береться з currentColor.
+    .report__icons
+      img.report__logo(
+        src='/src/assets/icons/logo.svg',
+        alt='Логотип Bang & Olufsen',
+        width='228',
+        height='24'
+      )
+      each icon in ['phone', 'burger', 'burger-hover', 'close']
+        figure.report__icon
+          svg.report__icon-svg(aria-hidden='true', focusable='false', width='32', height='32')
+            use(href=`#icon-${icon}`)
+          figcaption.report__icon-name= icon
+
+  section.report__section
+    h2.report__subtitle Фото
+    p.report__text
+      | Фото вивантажені з Figma у подвійному розмірі (2x) у папку
+      code.report__inline src/assets/source/
+      | . Скрипт
+      code.report__inline npm run images
+      |
+      | робить з них AVIF, WebP і JPG потрібних ширин:
+    pre.report__code
+      include ../../scripts/images.mjs
+
+  section.report__section
+    h2.report__subtitle БЕМ-блоки сторінки
+    p.report__text
+      | header, logo, icon, menu, hero, section-title, product-card, recommended, category, categories,
+      | button, banner, about, field, contact-form, contacts. Однакові на вигляд елементи — один блок
+      | (наприклад, усі заголовки секцій — section-title, обидві кнопки — button).
+
+  section.report__section
+    h2.report__subtitle Дизайн-токени в коді
+    p.report__text
+      code.report__inline src/styles/abstracts/_variables.scss
+    pre.report__code
+      include ../styles/abstracts/_variables.scss

@@ -1,0 +1,101 @@
+extends ../layouts/report
+
+block title
+  title Завдання 3. Модульна сітка — лаба №10
+
+block meta
+  meta(
+    name='description',
+    content='Завдання 3 лаби №10: модульна сітка CSS Grid на 2, 6 і 12 колонок.'
+  )
+
+block data
+  include ../data/tasks
+  -
+    const current = 3;
+    const grid = [
+      { width: '320', columns: 2, gutter: '20px', margin: '20px' },
+      { width: '744', columns: 6, gutter: '24px', margin: '72px' },
+      { width: '1260 (max)', columns: 12, gutter: '24px', margin: '120px' },
+    ];
+    const placement = [
+      { what: 'Картка Recommended', m: 'span 2', t: 'span 6', d: 'span 4' },
+      { what: 'Фото категорії', m: 'span 1', t: 'span 3', d: 'span 6' },
+      { what: 'Кнопка View all', m: 'span 2', t: 'span 6', d: 'span 4' },
+      { what: 'Заголовок Timeless', m: '1 / -1', t: '1 / span 3', d: '1 / span 6' },
+      { what: 'Текст Timeless', m: '1 / -1', t: '4 / span 3', d: '8 / span 5' },
+      { what: 'Форма', m: '1 / -1', t: '1 / -1', d: '1 / span 6' },
+      { what: 'Контакти', m: '1 / -1', t: '1 / span 4', d: '8 / span 5' },
+    ];
+
+block heading
+  p.report__eyebrow Завдання 3
+  h1.report__title Модульна сітка
+  p.report__lead
+    | Сітка з макета: 2 колонки на телефоні, 6 на планшеті, 12 на десктопі. Елементи ставляться по
+    | колонках, а не фіксованою шириною в пікселях.
+
+block content
+  section.report__section
+    h2.report__subtitle Параметри (фрейми Grid та Info в макеті)
+    table.report__table
+      thead
+        tr
+          th.report__cell.report__cell--head Ширина
+          th.report__cell.report__cell--head Колонок
+          th.report__cell.report__cell--head Gutter
+          th.report__cell.report__cell--head Поля
+      tbody
+        each row in grid
+          tr
+            td.report__cell= row.width
+            td.report__cell= row.columns
+            td.report__cell= row.gutter
+            td.report__cell= row.margin
+
+  section.report__section
+    h2.report__subtitle Живий приклад
+    p.report__text
+      | Це справжній клас .l-grid з режимом налагодження .l-grid--debug. Змініть ширину вікна:
+      | колонок стане 2, 6 або 12.
+    .l-grid.l-grid--debug.report__grid-demo
+      each n in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        span.report__grid-cell= n
+
+  section.report__section
+    h2.report__subtitle Код сітки
+    p.report__text
+      code.report__inline src/styles/layout/_grid.scss
+    pre.report__code
+      include ../styles/layout/_grid.scss
+    p.report__text
+      code.report__inline src/styles/layout/_container.scss
+      |
+      | — поля та максимальна ширина 1260px (вміст 1020px по центру)
+    pre.report__code
+      include ../styles/layout/_container.scss
+
+  section.report__section
+    h2.report__subtitle Як елементи стоять у сітці (grid-column)
+    table.report__table
+      thead
+        tr
+          th.report__cell.report__cell--head Елемент
+          th.report__cell.report__cell--head 320
+          th.report__cell.report__cell--head 744
+          th.report__cell.report__cell--head 1260
+      tbody
+        each row in placement
+          tr
+            td.report__cell= row.what
+            td.report__cell
+              code.report__inline= row.m
+            td.report__cell
+              code.report__inline= row.t
+            td.report__cell
+              code.report__inline= row.d
+    p.report__text
+      | Головне фото й банер ідуть на всю ширину екрана (поза сіткою) і обрізаються через
+      code.report__inline object-fit: cover
+      |
+      | за блоками Image logic з макета.
