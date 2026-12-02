@@ -1,0 +1,92 @@
+extends ../layouts/report
+
+block title
+  title Завдання 6. Якість: W3C та PageSpeed — лаба №10
+
+block meta
+  meta(
+    name='description',
+    content='Завдання 6 лаби №10: валідація W3C та оцінки PageSpeed Insights.'
+  )
+
+block data
+  include ../data/tasks
+  -
+    const current = 6;
+    const scores = [
+      { mode: 'Mobile', perf: 97, a11y: 96, bp: 100, seo: 100 },
+      { mode: 'Desktop', perf: 100, a11y: 96, bp: 100, seo: 100 },
+    ];
+
+block heading
+  p.report__eyebrow Завдання 6
+  h1.report__title Якість: W3C Validator та PageSpeed Insights
+  p.report__lead
+    | HTML має пройти валідацію без помилок, а всі чотири оцінки PageSpeed — бути в зеленій зоні
+    | (90–100) і на мобільних, і на десктопі.
+
+block content
+  section.report__section
+    h2.report__subtitle W3C Validator
+    p.report__text
+      | Результат: «Document checking completed. No errors or warnings to show» — 0 помилок і
+      | 0 попереджень. Є лише інформаційні примітки про «/&gt;» у тегах, які додає збірка Vite; на
+      | роботу сторінки вони не впливають.
+    figure.report__figure
+      img.report__image(
+        src='/docs/checks/w3c.jpg',
+        alt='W3C Validator: no errors or warnings',
+        width='800',
+        height='552',
+        loading='lazy'
+      )
+
+  section.report__section
+    h2.report__subtitle PageSpeed Insights
+    table.report__table
+      thead
+        tr
+          th.report__cell.report__cell--head Режим
+          th.report__cell.report__cell--head Performance
+          th.report__cell.report__cell--head Accessibility
+          th.report__cell.report__cell--head Best Practices
+          th.report__cell.report__cell--head SEO
+      tbody
+        each row in scores
+          tr
+            td.report__cell= row.mode
+            td.report__cell.report__cell--good= row.perf
+            td.report__cell.report__cell--good= row.a11y
+            td.report__cell.report__cell--good= row.bp
+            td.report__cell.report__cell--good= row.seo
+    p.report__text
+      | Accessibility 96: Lighthouse зауважує слабкий контраст білого тексту на помаранчевій кнопці
+      | (#f98921) і сірих підписів контактів (#9393a3). Обидва кольори взяті з макета, тому не змінені.
+    .report__figures
+      figure.report__figure
+        img.report__image(
+          src='/docs/checks/pagespeed-mobile.jpg',
+          alt='PageSpeed Insights, мобільні: 97, 96, 100, 100',
+          width='800',
+          height='562',
+          loading='lazy'
+        )
+        figcaption.report__caption Mobile
+      figure.report__figure
+        img.report__image(
+          src='/docs/checks/pagespeed-desktop.jpg',
+          alt='PageSpeed Insights, десктоп: 100, 96, 100, 100',
+          width='800',
+          height='562',
+          loading='lazy'
+        )
+        figcaption.report__caption Desktop
+
+  section.report__section
+    h2.report__subtitle Що допомогло отримати високі оцінки
+    ul.report__list
+      li.report__list-item Фото в AVIF / WebP / JPG кількох ширин через picture, srcset і sizes.
+      li.report__list-item У кожного img задані width і height, тому сторінка не «стрибає» під час завантаження (CLS).
+      li.report__list-item Головне фото завантажується першим (fetchpriority="high"), решта — лише коли до них дійде прокрутка (loading="lazy").
+      li.report__list-item Шрифти лише потрібних накреслень, font-display: swap і preconnect.
+      li.report__list-item Є lang, title, meta description, alt у картинок, aria-label у кнопок-іконок; JavaScript немає.

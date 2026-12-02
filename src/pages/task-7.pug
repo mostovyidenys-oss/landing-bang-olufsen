@@ -1,0 +1,79 @@
+extends ../layouts/report
+
+block title
+  title Завдання 7. Публікація та README — лаба №10
+
+block meta
+  meta(
+    name='description',
+    content='Завдання 7 лаби №10: публікація на GitHub Pages через GitHub Actions та README.'
+  )
+
+block data
+  include ../data/tasks
+  -
+    const current = 7;
+    const commands = [
+      { cmd: 'npm install', what: 'встановлює залежності' },
+      { cmd: 'npm run dev', what: 'запускає сайт локально й відкриває браузер' },
+      { cmd: 'npm run build', what: 'збирає готовий сайт у dist/' },
+      { cmd: 'npm run preview', what: 'відкриває зібраний сайт' },
+      { cmd: 'npm run lint', what: 'Stylelint + перевірка форматування Prettier' },
+      { cmd: 'npm run format', what: 'форматує код' },
+      { cmd: 'npm run images', what: 'робить AVIF / WebP / JPG з фото' },
+    ];
+
+block heading
+  p.report__eyebrow Завдання 7
+  h1.report__title Публікація та README
+  p.report__lead
+    | Сайт публікується на GitHub Pages автоматично після кожного git push у гілку main.
+
+block content
+  section.report__section
+    h2.report__subtitle Посилання
+    p.report__links
+      a.report__link(href='index.html') Сайт (ця сторінка)
+      a.report__link(href='landing.html') Лендинг
+      a.report__link(href=links.repo) Код на GitHub
+      a.report__link(href=links.figma) Макет у Figma
+
+  section.report__section
+    h2.report__subtitle Як працює публікація
+    ol.report__list.report__list--numbered
+      li.report__list-item git push у гілку main запускає GitHub Actions.
+      li.report__list-item Actions встановлює залежності (npm ci) і збирає сайт (npm run build).
+      li.report__list-item Папка dist/ публікується на GitHub Pages.
+      li.report__list-item
+        | У vite.config.js задано
+        code.report__inline base: '/landing-bang-olufsen/'
+        | , щоб стилі й картинки знаходилися за адресою сайту.
+    pre.report__code
+      include ../../.github/workflows/deploy.yml
+
+  section.report__section
+    h2.report__subtitle Команди
+    table.report__table
+      thead
+        tr
+          th.report__cell.report__cell--head Команда
+          th.report__cell.report__cell--head Що робить
+      tbody
+        each row in commands
+          tr
+            td.report__cell
+              code.report__inline= row.cmd
+            td.report__cell= row.what
+
+  section.report__section
+    h2.report__subtitle Контроль якості перед комітом
+    ul.report__list
+      li.report__list-item husky + lint-staged перед кожним комітом запускають Stylelint і Prettier для змінених файлів.
+      li.report__list-item commitlint пропускає лише повідомлення у форматі Conventional Commits (feat: …, fix: …, docs: …).
+      li.report__list-item Історія комітів показує роботу поетапно: від налаштування збірки до перевірок і публікації.
+
+  section.report__section
+    h2.report__subtitle README
+    p.report__text
+      | У README описано варіант, посилання на макет і сайт, команди, БЕМ-блоки, архітектуру стилів,
+      | сітку, де яке завдання, а також скріншоти перевірок.

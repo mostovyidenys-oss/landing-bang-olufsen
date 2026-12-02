@@ -1,0 +1,83 @@
+extends ../layouts/report
+
+block title
+  title Завдання 5. Pixel perfect — лаба №10
+
+block meta
+  meta(
+    name='description',
+    content='Завдання 5 лаби №10: порівняння сайту з макетом Figma на ширинах 320, 744 і 1260.'
+  )
+
+block data
+  include ../data/tasks
+  -
+    const current = 5;
+    // відстань від верху сторінки до елемента, px: [макет, сайт]
+    const rows = [
+      { what: 'Заголовок Recommended', s: [632, 632], t: [1113, 1113], d: [840, 840] },
+      { what: 'Картки товарів', s: [712, 712], t: [1209, 1209], d: [944, 944] },
+      { what: 'Заголовок «Sound. Vision.»', s: [2331, 2333], t: [3668, 3670], d: [1589, 1590] },
+      { what: 'Кнопка View all', s: [3076, 3078], t: [4675, 4675], d: [3032, 3030] },
+      { what: 'Банер', s: [3228, 3230], t: [4851, 4851], d: [3208, 3206] },
+      { what: 'Заголовок Timeless', s: [3476, 3478], t: [5371, 5371], d: [3788, 3786] },
+      { what: 'Заголовок Contact us', s: [3884, 3886], t: [5787, 5787], d: [4138, 4136] },
+      { what: 'Кнопка Send', s: [4272, 4274], t: [6191, 6191], d: [4550, 4548] },
+    ];
+    const shots = [
+      { w: 320, h: 4684 },
+      { w: 744, h: 6691 },
+      { w: 1260, h: 4726 },
+    ];
+
+block heading
+  p.report__eyebrow Завдання 5
+  h1.report__title Pixel perfect
+  p.report__lead
+    | Сайт має збігатися з макетом на ширинах 320, 744 і 1260 з відхиленням не більше 5px.
+    | Фактичне відхилення — не більше 2px.
+
+block content
+  section.report__section
+    h2.report__subtitle Виміри: макет / сайт (px від верху сторінки)
+    table.report__table
+      thead
+        tr
+          th.report__cell.report__cell--head Елемент
+          th.report__cell.report__cell--head 320
+          th.report__cell.report__cell--head 744
+          th.report__cell.report__cell--head 1260
+      tbody
+        each row in rows
+          tr
+            td.report__cell= row.what
+            each pair in [row.s, row.t, row.d]
+              td.report__cell #{ pair[0] } / #{ pair[1] }
+    p.report__text
+      | Виміряно в браузері через getBoundingClientRect. Різниця 1–2px дає округлення висоти рядка
+      | тексту (у Figma 16px × 140% = 22.4px).
+
+  section.report__section
+    h2.report__subtitle Накладання макета на сайт
+    p.report__text
+      | Знімок опублікованого сайту, поверх нього напівпрозорий макет (як у PerfectPixel). Якби щось
+      | не збігалося, текст і блоки двоїлися б. Кожен знімок можна прокрутити всередині рамки.
+    .report__figures.report__figures--three
+      each shot in shots
+        figure.report__figure.report__figure--scroll
+          img.report__image(
+            src=`/docs/checks/pp-${shot.w}.jpg`,
+            alt=`Накладання макета на сайт, ширина ${shot.w}px`,
+            width=shot.w,
+            height=shot.h,
+            loading='lazy'
+          )
+          figcaption.report__caption #{ shot.w }px
+
+  section.report__section
+    h2.report__subtitle Що ще перевірено
+    ul.report__list
+      li.report__list-item Між 320 і 1920px немає горизонтальної прокрутки, блоки не налазять один на одного.
+      li.report__list-item Ширше за 1260px вміст стоїть по центру, головне фото й банер розтягуються на всю ширину.
+      li.report__list-item Меню (фрейми Menu 320 / 744 / 1260) і стани наведення (Header Hovers) збігаються з макетом.
+      li.report__list-item Обрізка фото відповідає блокам Image logic: на мобільному й планшеті FILL HEIGHT, на десктопі FILL WIDTH.
