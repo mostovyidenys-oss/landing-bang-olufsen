@@ -6,6 +6,61 @@
 - **Макет:** [Figma, сторінка v2 B&O](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-432)
 - **Демо:** https://mostovyidenys-oss.github.io/landing-bang-olufsen/
 
+## Де яке завдання
+
+Результат лаби — **одна сторінка** (як макет). Завдання 1–7 з методички — це етапи роботи над нею. Нижче видно, де виконано кожне.
+
+### Завдання 1. Аналіз макета та ресурси
+
+- Дизайн-токени (кольори, шрифти, брейкпоінти, сітка, радіуси): [`src/styles/abstracts/_variables.scss`](src/styles/abstracts/_variables.scss); у CSS-змінні їх переводить [`src/styles/base/_root.scss`](src/styles/base/_root.scss).
+- Розбиття на БЕМ-блоки: таблиця в розділі [«БЕМ-декомпозиція»](#бем-декомпозиція).
+- Фото з Figma (2x): [`src/assets/source/`](src/assets/source/); логотип та іконки SVG: [`src/assets/icons/`](src/assets/icons/); SVG-спрайт: [`src/includes/sprite.pug`](src/includes/sprite.pug).
+- Оптимізація фото (AVIF / WebP / JPG): скрипт [`scripts/images.mjs`](scripts/images.mjs) (`npm run images`), результат у [`src/assets/images/`](src/assets/images/).
+- Шрифти Manrope та Inter з `font-display: swap`: [`src/includes/fonts.pug`](src/includes/fonts.pug).
+
+### Завдання 2. Архітектура стилів (BEM + SMACSS)
+
+- Папки SMACSS: [`src/styles/`](src/styles/) → `abstracts`, `base`, `layout` (`l-`), `modules` (БЕМ-блоки), `state` (`is-`).
+- Порядок підключення: [`src/styles/main.scss`](src/styles/main.scss).
+- Правила лінтера (БЕМ, вкладеність ≤ 3, без `id` та `!important`): [`.stylelintrc.json`](.stylelintrc.json).
+- Опис: розділ [«Архітектура стилів»](#архітектура-стилів-smacss).
+
+### Завдання 3. Модульна сітка
+
+- Сітка 2 / 6 / 12 колонок: [`src/styles/layout/_grid.scss`](src/styles/layout/_grid.scss); поля й максимальна ширина: [`src/styles/layout/_container.scss`](src/styles/layout/_container.scss).
+- Розстановка по колонках (`grid-column`): наприклад [`_recommended.scss`](src/styles/modules/_recommended.scss), [`_category.scss`](src/styles/modules/_category.scss), [`_about.scss`](src/styles/modules/_about.scss), [`_contacts.scss`](src/styles/modules/_contacts.scss).
+- Щоб показати колонки, додай елементу з класом `l-grid` клас `l-grid--debug`.
+
+### Завдання 4. Верстка сторінки
+
+| Частина сторінки              | Розмітка (Pug)                                                 | Стилі                                                                                                                                                                 |
+| ----------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Шапка + меню без JS           | [`components/header.pug`](src/components/header.pug)           | [`_header.scss`](src/styles/modules/_header.scss), [`_menu.scss`](src/styles/modules/_menu.scss)                                                                      |
+| Перший екран «Your senses»    | [`components/hero.pug`](src/components/hero.pug)               | [`_hero.scss`](src/styles/modules/_hero.scss)                                                                                                                         |
+| Recommended (картки товарів)  | [`components/recommended.pug`](src/components/recommended.pug) | [`_recommended.scss`](src/styles/modules/_recommended.scss), [`_product-card.scss`](src/styles/modules/_product-card.scss)                                            |
+| «Sound. Vision.» (категорії)  | [`components/categories.pug`](src/components/categories.pug)   | [`_categories.scss`](src/styles/modules/_categories.scss), [`_category.scss`](src/styles/modules/_category.scss)                                                      |
+| Банер + «Timeless»            | [`components/about.pug`](src/components/about.pug)             | [`_banner.scss`](src/styles/modules/_banner.scss), [`_about.scss`](src/styles/modules/_about.scss)                                                                    |
+| Contact us (форма + контакти) | [`components/contacts.pug`](src/components/contacts.pug)       | [`_contacts.scss`](src/styles/modules/_contacts.scss), [`_contact-form.scss`](src/styles/modules/_contact-form.scss), [`_field.scss`](src/styles/modules/_field.scss) |
+
+- Каркас сторінки: [`src/layouts/main.pug`](src/layouts/main.pug), збірка секцій: [`src/pages/index.pug`](src/pages/index.pug).
+- Міксини (`+icon`, `+btn`, `+picture`, `+product-card`): [`src/mixins/mixins.pug`](src/mixins/mixins.pug); дані (товари, категорії, контакти): [`src/data/data.pug`](src/data/data.pug).
+- Стани: кнопки — [`_button.scss`](src/styles/modules/_button.scss), поля — [`_field.scss`](src/styles/modules/_field.scss), наведення в шапці — [`_header.scss`](src/styles/modules/_header.scss), фокус — [`src/styles/base/_typography.scss`](src/styles/base/_typography.scss).
+
+### Завдання 5. Pixel perfect
+
+- Знімки макета 1:1: [`docs/mockup/`](docs/mockup/).
+- Накладання макета на сайт (320 / 744 / 1260): [`docs/checks/`](docs/checks/) та розділ [«Перевірки»](#перевірки).
+
+### Завдання 6. Якість: W3C та PageSpeed
+
+- Скріншоти: [`docs/checks/w3c.jpg`](docs/checks/w3c.jpg), [`pagespeed-mobile.jpg`](docs/checks/pagespeed-mobile.jpg), [`pagespeed-desktop.jpg`](docs/checks/pagespeed-desktop.jpg); результати в розділі [«Перевірки»](#перевірки).
+
+### Завдання 7. Публікація та README
+
+- Автопублікація на GitHub Pages: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml); адреса сайту (`base`): [`vite.config.js`](vite.config.js).
+- Перевірка комітів (husky + lint-staged + commitlint): [`.husky/`](.husky/), [`commitlint.config.js`](commitlint.config.js).
+- Цей README.
+
 ## Запуск
 
 Потрібен Node.js 20+.
