@@ -1,0 +1,37 @@
+//- Каркас сторінок-звітів (стартова та завдання 1–7). Лендинг має свій каркас main.pug
+doctype html
+html(lang='uk')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    block title
+    block meta
+    link(rel='icon', href='/favicon.svg', type='image/svg+xml')
+    include ../includes/fonts
+    link(rel='stylesheet', href='/src/styles/report.scss')
+  body
+    block data
+    include ../includes/sprite
+    .report
+      header.report__header
+        .report__inner.l-container
+          block back
+            a.report__back(href='index.html') ← Усі завдання
+          block heading
+      main.report__main
+        .report__inner.l-container
+          block content
+      //- перехід до попереднього / наступного завдання
+      if typeof current !== 'undefined'
+        - const i = tasks.findIndex((t) => t.num === current);
+        nav.report__pager(aria-label='Інші завдання')
+          .report__inner.report__pager-inner.l-container
+            if i > 0
+              a.report__pager-link(href=tasks[i - 1].href)
+                | ← Завдання #{ tasks[i - 1].num }. #{ tasks[i - 1].title }
+            if i < tasks.length - 1
+              a.report__pager-link.report__pager-link--next(href=tasks[i + 1].href)
+                | Завдання #{ tasks[i + 1].num }. #{ tasks[i + 1].title } →
+      footer.report__footer
+        .report__inner.l-container
+          p Лабораторна робота №10 · Варіант 1 — Bang & Olufsen · BEM + SMACSS

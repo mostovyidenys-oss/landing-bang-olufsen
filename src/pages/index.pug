@@ -1,0 +1,34 @@
+extends ../layouts/report
+
+block title
+  title Лабораторна №10 — лендинг Bang & Olufsen
+
+block meta
+  meta(
+    name='description',
+    content='Лабораторна робота №10: адаптивний лендинг Bang & Olufsen за макетом Figma. Сторінки завдань 1–7.'
+  )
+
+block data
+  include ../data/tasks
+
+block back
+
+block heading
+  p.report__eyebrow Лабораторна робота №10 · Варіант 1
+  h1.report__title Лендинг Bang & Olufsen
+  p.report__lead
+    | Фінальний проєкт: адаптивний лендинг за макетом Figma. BEM + SMACSS, Vite + Pug + SCSS,
+    | без JavaScript. Оберіть завдання.
+
+block content
+  ol.task-list
+    each task in tasks
+      li.task-list__item
+        a.task-list__link(href=task.href)
+          span.task-list__number Завдання #{ task.num }
+          span.task-list__title= task.title
+          span.task-list__text= task.text
+  p.report__links
+    a.report__link(href=links.figma) Макет у Figma
+    a.report__link(href=links.repo) Код на GitHub

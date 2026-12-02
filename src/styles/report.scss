@@ -1,0 +1,6 @@
+// Стилі сторінок-звітів (стартова та завдання). Той самий порядок SMACSS, що й у main.scss
+@use 'base';
+@use 'layout';
+@use 'modules/report';
+@use 'modules/task-list';
+@use 'state';

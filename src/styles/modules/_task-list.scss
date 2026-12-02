@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+// Список завдань на стартовій сторінці: картки 1 / 2 / 3 в ряд
+.task-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 24px;
+    text-decoration: none;
+    background-color: color('white');
+    border: 1px solid color('border');
+    border-radius: $radius-m;
+    transition:
+      border-color $transition,
+      box-shadow $transition;
+
+    &:hover {
+      border-color: color('accent');
+      box-shadow: 0 8px 24px rgb(27 33 41 / 8%);
+    }
+  }
+
+  &__number {
+    color: color('accent');
+    text-transform: uppercase;
+
+    @include text(14px, 1.4, 700, 2px);
+  }
+
+  &__title {
+    @include text(22px, 1.2, 700);
+  }
+
+  &__text {
+    color: color('placeholder');
+  }
+}
