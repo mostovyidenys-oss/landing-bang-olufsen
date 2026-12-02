@@ -1,0 +1,6 @@
+# однакові переноси рядків (LF) на Windows і в CI, щоб prettier --check не падав
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.avif binary
+*.webp binary
