@@ -1,0 +1,80 @@
+//- Іконка зі спрайта (includes/sprite.pug), колір = currentColor
+mixin icon(name)
+  - let symbol;
+  case name
+    when 'phone'
+      - symbol = 'icon-phone';
+    when 'burger'
+      - symbol = 'icon-burger';
+    when 'burger-hover'
+      - symbol = 'icon-burger-hover';
+    default
+      - symbol = 'icon-close';
+  svg.icon(aria-hidden='true', focusable='false', width='24', height='24')&attributes(attributes)
+    use(href=`#${symbol}`)
+
+//- Кнопка: з href — посилання, без нього — <button>
+mixin btn(text, href)
+  if href
+    a.button(href=href)&attributes(attributes)= text
+  else
+    button.button(type='button')&attributes(attributes)= text
+
+//- Заголовок секції; текст передається блоком (може містити <br>)
+mixin section-title(id)
+  h2.section-title(id=id)&attributes(attributes)
+    block
+
+//- <picture> з AVIF/WebP/JPG. img: { name, widths, sizes, width, height, alt, eager, sm }
+//- sm — інша обрізка для екранів до 744px (art direction)
+mixin picture(img, pictureClass, imageClass)
+  picture(class=pictureClass)
+    if img.sm
+      each ext in ['avif', 'webp']
+        source(
+          media='(min-width: 744px)',
+          type=`image/${ext}`,
+          srcset=srcset(img.name, img.widths, ext),
+          sizes=img.sizes
+        )
+      each ext in ['avif', 'webp', 'jpeg']
+        source(
+          type=`image/${ext}`,
+          srcset=srcset(img.sm.name, img.sm.widths, ext === 'jpeg' ? 'jpg' : ext),
+          sizes=img.sm.sizes
+        )
+    else
+      each ext in ['avif', 'webp']
+        source(type=`image/${ext}`, srcset=srcset(img.name, img.widths, ext), sizes=img.sizes)
+    img(
+      class=imageClass,
+      src=`/src/assets/images/${img.name}-${img.widths[1] || img.widths[0]}.jpg`,
+      srcset=srcset(img.name, img.widths, 'jpg'),
+      sizes=img.sizes,
+      alt=img.alt,
+      width=img.width,
+      height=img.height,
+      loading=img.eager ? undefined : 'lazy',
+      fetchpriority=img.eager ? 'high' : undefined,
+      decoding='async'
+    )
+
+//- Картка товару
+mixin product-card(product)
+  article.product-card(class={ 'product-card--spaced': product.spaced })&attributes(attributes)
+    +picture(
+      {
+        name: product.image,
+        widths: [324, 648, 1200],
+        sizes: '(min-width: 1260px) 324px, calc(100vw - 144px)',
+        width: 600,
+        height: 600,
+        alt: product.alt,
+        sm: { name: `${product.image}-sm`, widths: [280, 560], sizes: 'calc(100vw - 40px)' },
+      },
+      'product-card__picture',
+      'product-card__image',
+    )
+    h3.product-card__title= product.title
+    p.product-card__text= product.text
+    p.product-card__price= product.price

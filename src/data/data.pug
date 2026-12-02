@@ -1,0 +1,93 @@
+-
+  // контакти
+  const contacts = {
+    phone: '+1 234 5555-55-55',
+    phoneShort: '+1 234 555-55-55',
+    phoneHref: 'tel:+12345555555',
+    email: 'hello@bang&olufsen.com',
+    emailHref: 'mailto:hello@bang-olufsen.com',
+    address: ['400 first ave.', 'suite 700', 'Minneapolis, MN 55401'],
+  };
+
+  // пункти меню
+  const nav = [
+    { text: 'Recommended', href: '#recommended' },
+    { text: 'Categories', href: '#categories' },
+    { text: 'About Us', href: '#about' },
+    { text: 'Contact Us', href: '#contacts' },
+  ];
+
+  // srcset для картинки: name-<ширина>.<формат> <ширина>w
+  const srcset = (name, widths, ext) =>
+    widths.map((w) => `/src/assets/images/${name}-${w}.${ext} ${w}w`).join(', ');
+
+  // головне фото (одне на всі ширини, обрізається через object-fit)
+  const hero = {
+    name: 'hero',
+    widths: [1010, 1440, 1920, 2880],
+    sizes: '(min-width: 1260px) 100vw, (min-width: 744px) 1765px, 1010px',
+    width: 1440,
+    height: 810,
+    alt: 'Beosound Balance speaker on a marble stand in a bright living room',
+  };
+
+  // банер над блоком «Timeless»
+  const banner = {
+    name: 'banner',
+    widths: [640, 1024, 1440],
+    sizes: '100vw',
+    width: 1440,
+    height: 1440,
+    alt: 'Beosystem 3000c turntable with a copper Beosound speaker',
+  };
+
+  // товари блоку Recommended; sm — окремо обрізана картинка для мобільних
+  const products = [
+    {
+      title: 'BEOSOUND A5',
+      text: 'Huge sound anywhere – in the home or outdoors. Beosound A5 is a Wi-Fi and Bluetooth speaker with long-lasting battery and wireless charging built in.',
+      price: '$ 1299.00',
+      image: 'card-a5',
+      alt: 'Beosound A5 portable speaker',
+      spaced: true,
+    },
+    {
+      title: 'BEOPLAY HX',
+      text: "Wireless noise-cancelling headphones. Listen in comfort whether you're on a call, working from home or taking a moment for yourself.",
+      price: '$ 499.00',
+      image: 'card-hx',
+      alt: 'Beoplay HX headphones',
+    },
+    {
+      title: 'BEOSOUND THEATRE',
+      text: 'Four patent-pending acoustic innovations in one sleek soundbar envelop you in sound from every angle. Made to fit any TV, and last for generations.',
+      price: '$ 3199.00',
+      image: 'card-theatre',
+      alt: 'Beosound Theatre soundbar',
+    },
+  ];
+
+  // категорії: назва і дві картинки
+  const categories = [
+    {
+      title: 'Portable speakers',
+      images: [
+        { name: 'cat-portable-1', alt: 'Beosound A1 speaker with leather strap' },
+        { name: 'cat-portable-2', alt: 'Beosound Explore outdoor speaker' },
+      ],
+    },
+    {
+      title: 'Earphones',
+      images: [
+        { name: 'cat-earphones-1', alt: 'Beoplay EX earphones with charging case' },
+        { name: 'cat-earphones-2', alt: 'Beoplay E8 earphones with charging case' },
+      ],
+    },
+    {
+      title: 'Smart Home',
+      images: [
+        { name: 'cat-home-1', alt: 'Beosound Edge round speaker' },
+        { name: 'cat-home-2', alt: 'Beosound Core smart hub' },
+      ],
+    },
+  ];
