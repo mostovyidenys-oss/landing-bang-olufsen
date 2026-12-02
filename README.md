@@ -4,7 +4,7 @@
 
 - **Варіант:** 1 — Bang & Olufsen, методологія **BEM + SMACSS**
 - **Макет:** [Figma, сторінка v2 B&O](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-432)
-- **Демо:** https://&lt;нік&gt;.github.io/landing-bang-olufsen/ _(з'явиться після публікації)_
+- **Демо:** https://mostovyidenys-oss.github.io/landing-bang-olufsen/
 
 ## Запуск
 
