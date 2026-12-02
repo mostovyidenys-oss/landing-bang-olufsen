@@ -1,0 +1,50 @@
+@use '../abstracts' as *;
+
+// Картка товару: фото, назва, опис, ціна
+.product-card {
+  display: flex;
+  flex-direction: column;
+
+  &__picture {
+    margin-bottom: 24px;
+    overflow: hidden;
+    background-color: color('surface');
+    border-radius: $radius-s;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  &__title {
+    margin-bottom: 8px;
+
+    @include text(18px, 1.4, 700);
+  }
+
+  &__text {
+    margin-bottom: 12px;
+
+    @include mq('lg') {
+      max-width: 280px;
+    }
+  }
+
+  &__price {
+    @include text(16px, 1.4, 700);
+  }
+
+  // у макеті 744 під описом першої картки місце на 3 рядки
+  &--spaced &__text {
+    @include mq('md') {
+      min-height: 66px;
+    }
+
+    @include mq('lg') {
+      min-height: 0;
+    }
+  }
+}

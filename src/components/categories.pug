@@ -1,0 +1,30 @@
+section#categories.categories(aria-labelledby='categories-title')
+  .categories__inner.l-container.l-grid
+    +section-title('categories-title').categories__title
+      | Sound. Vision.
+      br
+      | It’s your pick.
+    ul.categories__list
+      each category in categories
+        li
+          article.category.l-grid
+            each image in category.images
+              +picture(
+                {
+                  name: image.name,
+                  widths: [288, 498, 996],
+                  sizes: '(min-width: 1260px) 498px, calc(50vw - 84px)',
+                  width: 996,
+                  height: 648,
+                  alt: image.alt,
+                  sm: {
+                    name: `${image.name}-sm`,
+                    widths: [130, 260],
+                    sizes: 'calc(50vw - 30px)',
+                  },
+                },
+                'category__picture',
+                'category__image',
+              )
+            h3.category__title= category.title
+    +btn('View all', '#recommended').categories__button

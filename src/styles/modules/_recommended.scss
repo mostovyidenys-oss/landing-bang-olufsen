@@ -1,0 +1,38 @@
+@use '../abstracts' as *;
+
+// Секція Recommended: 3 картки (на десктопі по 4 колонки з 12)
+.recommended {
+  padding-top: 64px;
+
+  @include mq('md') {
+    padding-top: 120px;
+  }
+
+  &__title {
+    margin-bottom: 48px;
+
+    @include mq('md') {
+      margin-bottom: 56px;
+    }
+  }
+
+  &__list {
+    row-gap: 40px;
+
+    @include mq('md') {
+      row-gap: 56px;
+    }
+  }
+
+  &__item {
+    grid-column: span 2;
+
+    @include mq('md') {
+      grid-column: span 6;
+    }
+
+    @include mq('lg') {
+      grid-column: span 4;
+    }
+  }
+}
