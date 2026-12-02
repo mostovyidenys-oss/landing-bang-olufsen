@@ -1,0 +1,10 @@
+@use '../abstracts' as *;
+
+// Глобальні стани (SMACSS): префікс is-
+.is-hidden {
+  display: none;
+}
+
+.is-visually-hidden {
+  @include visually-hidden;
+}

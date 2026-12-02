@@ -1,0 +1,44 @@
+@use '../abstracts' as *;
+
+// Поле вводу: default / hover / focus / filled / помилка
+.field {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 14px 16px;
+  color: color('text');
+  background-color: color('surface');
+  border: 0;
+  border-radius: $radius-m;
+  outline: none;
+  transition: box-shadow $transition;
+
+  @include text(14px, 1.4, 400, 0.15px);
+
+  &::placeholder {
+    color: color('placeholder');
+    opacity: 1;
+  }
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px color('border');
+
+    &::placeholder {
+      color: color('text');
+    }
+  }
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px color('accent');
+  }
+
+  // помилка показується лише після того, як користувач щось ввів
+  &:user-invalid {
+    box-shadow: inset 0 0 0 2px color('error');
+  }
+
+  &--textarea {
+    height: 148px;
+    resize: vertical;
+  }
+}

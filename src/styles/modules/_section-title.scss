@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+// Заголовок секції: 32 / 40 / 48px
+.section-title {
+  color: color('text');
+
+  @include text(32px, 1, 700);
+
+  @include mq('md') {
+    font-size: rem(40px);
+  }
+
+  @include mq('lg') {
+    font-size: rem(48px);
+  }
+}

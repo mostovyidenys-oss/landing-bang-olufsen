@@ -1,0 +1,31 @@
+@use '../abstracts' as *;
+
+// Модульна сітка 2 / 6 / 12 колонок; елементи ставимо через grid-column
+.l-grid {
+  --columns: #{grid('base', 'columns')};
+  --gutter: #{grid('base', 'gutter')};
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+
+  @include mq('md') {
+    --columns: #{grid('md', 'columns')};
+    --gutter: #{grid('md', 'gutter')};
+  }
+
+  @include mq('lg') {
+    --columns: #{grid('lg', 'columns')};
+    --gutter: #{grid('lg', 'gutter')};
+  }
+}
+
+// режим налагодження: підсвічує колонки (додати клас l-grid--debug)
+.l-grid--debug {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgb(255 0 0 / 10%) 0 calc((100% - (var(--columns) - 1) * var(--gutter)) / var(--columns)),
+    transparent 0
+      calc((100% - (var(--columns) - 1) * var(--gutter)) / var(--columns) + var(--gutter))
+  );
+}

@@ -1,0 +1,25 @@
+@use '../abstracts' as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  font-family: $font-main;
+  color: color('text');
+  background-color: color('white');
+  -webkit-font-smoothing: antialiased;
+
+  // 16px / 22px — як у текстових блоках макета
+  @include text(16px, 22px, 400, 0.15px);
+}
+
+a {
+  color: inherit;
+}
+
+// видимий фокус для клавіатури на всіх інтерактивних елементах
+:focus-visible {
+  @include focus-ring;
+}

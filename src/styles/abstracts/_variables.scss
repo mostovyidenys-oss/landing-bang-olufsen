@@ -1,0 +1,46 @@
+// Дизайн-токени з макета (Figma, сторінка v2 B&O)
+
+$colors: (
+  'text': #1b2129,
+  'text-strong': #191919,
+  'muted': #9393a3,
+  'placeholder': #7e7e83,
+  'accent': #f98921,
+  'pressed': #010810,
+  'surface': #f9f9f9,
+  'cream': #fcfaef,
+  'border': #dbdbdb,
+  'white': #fff,
+  'error': #e5484d,
+);
+$font-main: 'Manrope', sans-serif;
+$font-accent: 'Inter', sans-serif;
+
+// брейкпоінти = ширини макетів
+$breakpoints: (
+  'md': 744px,
+  'lg': 1260px,
+);
+
+// модульна сітка: 2 / 6 / 12 колонок
+$grid: (
+  'base': (
+    'columns': 2,
+    'gutter': 20px,
+    'margin': 20px,
+  ),
+  'md': (
+    'columns': 6,
+    'gutter': 24px,
+    'margin': 72px,
+  ),
+  'lg': (
+    'columns': 12,
+    'gutter': 24px,
+    'margin': 120px,
+  ),
+);
+$container-max: 1260px;
+$radius-s: 4px;
+$radius-m: 8px;
+$transition: 0.2s ease;

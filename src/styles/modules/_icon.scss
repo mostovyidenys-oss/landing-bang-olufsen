@@ -1,0 +1,12 @@
+@use '../abstracts' as *;
+
+// Іконка зі спрайта: 24px на мобільному, 32px з 744px
+.icon {
+  width: 24px;
+  height: 24px;
+
+  @include mq('md') {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+// Кнопка: default (помаранчева) / hover (темна) / pressed (майже чорна)
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 48px;
+  color: color('white');
+  text-decoration: none;
+  cursor: pointer;
+  background-color: color('accent');
+  border: 0;
+  border-radius: $radius-m;
+  transition: background-color $transition;
+
+  @include text(16px, 27px, 700);
+
+  &:hover {
+    background-color: color('text');
+  }
+
+  &:active {
+    background-color: color('pressed');
+  }
+}

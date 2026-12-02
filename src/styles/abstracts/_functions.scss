@@ -1,0 +1,22 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as *;
+
+// px -> rem (16px = 1rem)
+@function rem($px) {
+  @return math.div($px, 16px) * 1rem;
+}
+
+// колір як CSS-змінна: color('accent') -> var(--color-accent)
+@function color($name) {
+  @if not map.has-key($colors, $name) {
+    @error 'Немає кольору "#{$name}"';
+  }
+
+  @return var(--color-#{$name});
+}
+
+// параметр сітки: grid('md', 'gutter') -> 24px
+@function grid($bp, $key) {
+  @return map.get($grid, $bp, $key);
+}

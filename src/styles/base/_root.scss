@@ -1,0 +1,8 @@
+@use '../abstracts' as *;
+
+// токени кольорів -> CSS-змінні
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+}
