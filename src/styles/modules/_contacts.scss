@@ -1,0 +1,62 @@
+@use '../abstracts' as *;
+
+// Секція Contact us: форма (6 колонок) і контакти (5 колонок праворуч)
+.contacts {
+  padding-block: 64px;
+
+  @include mq('md') {
+    padding-block: 120px;
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+    margin-bottom: 48px;
+
+    @include mq('md') {
+      margin-bottom: 56px;
+    }
+  }
+
+  &__form {
+    grid-column: 1 / -1;
+
+    @include mq('lg') {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  &__info {
+    grid-column: 1 / -1;
+    margin-top: 48px;
+
+    @include mq('md') {
+      grid-column: 1 / span 4;
+      margin-top: 80px;
+    }
+
+    @include mq('lg') {
+      grid-column: 8 / span 5;
+      margin-top: 0;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+    color: color('muted');
+
+    @include text(14px, 1.4, 400, 0.15px);
+  }
+
+  &__value {
+    display: block;
+    color: color('text-strong');
+    text-decoration: none;
+  }
+}

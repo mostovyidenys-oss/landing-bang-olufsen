@@ -1,0 +1,11 @@
+// Форма зворотного зв'язку: поля через 16px, кнопка на всю ширину
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__button {
+    width: 100%;
+    margin-top: 16px;
+  }
+}

@@ -1,0 +1,46 @@
+footer#contacts.contacts
+  .contacts__inner.l-container.l-grid
+    +section-title('contacts-title').contacts__title Contact us
+
+    form.contact-form.contacts__form(action='#', method='get', aria-labelledby='contacts-title')
+      //- підписи приховані візуально, але їх читають скрінрідери
+      label.is-visually-hidden(for='contact-name') Name
+      input#contact-name.field.contact-form__field(
+        type='text',
+        name='name',
+        placeholder='Name',
+        autocomplete='name',
+        required
+      )
+      label.is-visually-hidden(for='contact-email') Email
+      input#contact-email.field.contact-form__field(
+        type='email',
+        name='email',
+        placeholder='Email',
+        autocomplete='email',
+        required
+      )
+      label.is-visually-hidden(for='contact-message') Message
+      textarea#contact-message.field.field--textarea.contact-form__field(
+        name='message',
+        placeholder='Message',
+        rows='5',
+        required
+      )
+      +btn('Send').contact-form__button(type='submit')
+
+    address.contacts__info
+      ul.contacts__list
+        li
+          span.contacts__label Phone
+          a.contacts__value(href=contacts.phoneHref)= contacts.phone
+        li
+          span.contacts__label Email
+          a.contacts__value(href=contacts.emailHref)= contacts.email
+        li
+          span.contacts__label Address
+          span.contacts__value
+            each line, i in contacts.address
+              if i > 0
+                br
+              = line
