@@ -4,11 +4,12 @@
 
 - **Варіант:** 1 — Bang & Olufsen, методологія **BEM + SMACSS**
 - **Макет:** [Figma, сторінка v2 B&O](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-432)
-- **Демо:** https://mostovyidenys-oss.github.io/landing-bang-olufsen/
+- **Сайт (список завдань):** https://mostovyidenys-oss.github.io/landing-bang-olufsen/
+- **Лендинг за макетом (завдання 4):** https://mostovyidenys-oss.github.io/landing-bang-olufsen/landing.html
 
 ## Де яке завдання
 
-Результат лаби — **одна сторінка** (як макет). Завдання 1–7 з методички — це етапи роботи над нею. Нижче видно, де виконано кожне.
+Стартова сторінка сайту — список завдань 1–7. Кожне завдання відкривається окремою сторінкою (`task-1.html` … `task-7.html`), завдання 4 — це сам лендинг `landing.html` (точно за макетом). Сторінки завдань зібрані з тих самих токенів і шаблонів: `src/pages/task-*.pug`, каркас `src/layouts/report.pug`, стилі `src/styles/report.scss`. Нижче — файли кожного завдання.
 
 ### Завдання 1. Аналіз макета та ресурси
 
@@ -42,7 +43,7 @@
 | Банер + «Timeless»            | [`components/about.pug`](src/components/about.pug)             | [`_banner.scss`](src/styles/modules/_banner.scss), [`_about.scss`](src/styles/modules/_about.scss)                                                                    |
 | Contact us (форма + контакти) | [`components/contacts.pug`](src/components/contacts.pug)       | [`_contacts.scss`](src/styles/modules/_contacts.scss), [`_contact-form.scss`](src/styles/modules/_contact-form.scss), [`_field.scss`](src/styles/modules/_field.scss) |
 
-- Каркас сторінки: [`src/layouts/main.pug`](src/layouts/main.pug), збірка секцій: [`src/pages/index.pug`](src/pages/index.pug).
+- Каркас сторінки: [`src/layouts/main.pug`](src/layouts/main.pug), збірка секцій: [`src/pages/landing.pug`](src/pages/landing.pug).
 - Міксини (`+icon`, `+btn`, `+picture`, `+product-card`): [`src/mixins/mixins.pug`](src/mixins/mixins.pug); дані (товари, категорії, контакти): [`src/data/data.pug`](src/data/data.pug).
 - Стани: кнопки — [`_button.scss`](src/styles/modules/_button.scss), поля — [`_field.scss`](src/styles/modules/_field.scss), наведення в шапці — [`_header.scss`](src/styles/modules/_header.scss), фокус — [`src/styles/base/_typography.scss`](src/styles/base/_typography.scss).
 
@@ -92,7 +93,11 @@ JavaScript на сторінці немає: меню працює через `:
 
 ```
 src/
-├─ pages/index.pug        сторінка (збирає компоненти)
+├─ pages/
+│  ├─ index.pug           стартова: список завдань 1–7
+│  ├─ landing.pug         лендинг за макетом (завдання 4)
+│  └─ task-*.pug          сторінки завдань 1, 2, 3, 5, 6, 7
+├─ layouts/report.pug     каркас сторінок завдань
 ├─ layouts/main.pug       каркас HTML (blocks: meta, title, styles, content, scripts)
 ├─ components/            секції: header (+ меню), hero, recommended, categories, about, contacts
 ├─ mixins/mixins.pug      +icon, +btn, +section-title, +picture, +product-card
